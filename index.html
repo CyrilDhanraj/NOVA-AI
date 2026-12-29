@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100d25">
+    <title>NOVA AI | Your Smart Conversation Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="stars" id="stars"></div>
+
+    <!-- NAME WELCOME SCREEN -->
+    <section id="welcomeScreen" class="welcome-screen">
+        <div class="welcome-card">
+            <div class="nova-symbol">✦</div>
+            <p class="eyebrow">A NEW KIND OF CONVERSATION</p>
+            <h1>Meet <span>NOVA</span></h1>
+            <p class="welcome-description">
+                A little curiosity can lead to extraordinary things.
+                Let's make every conversation meaningful.
+            </p>
+
+            <label for="userName">What should I call you?</label>
+            <input id="userName" type="text" maxlength="35"
+                   placeholder="Enter your name..." autocomplete="given-name">
+
+            <button id="enterButton" class="primary-button">
+                Enter my universe <span>✦</span>
+            </button>
+
+            <p class="welcome-foot">YOUR SPACE. YOUR IDEAS. YOUR NOVA.</p>
+        </div>
+    </section>
+
+    <!-- CHAT APPLICATION -->
+    <main id="app" class="app hidden">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✦</div>
+                <div>
+                    <h2>NOVA<span>AI</span></h2>
+                    <small>YOUR SMART SPACE</small>
+                </div>
+            </div>
+
+            <button id="newChatButton" class="new-chat">
+                <span>＋</span> New conversation
+            </button>
+
+            <div class="sidebar-heading">YOUR SPACE</div>
+
+            <button id="historyButton" class="side-link">
+                <span>◷</span> Chat history
+            </button>
+
+            <button id="memoryButton" class="side-link">
+                <span>✧</span> My memories
+            </button>
+
+            <div class="sidebar-bottom">
+                <div class="creator-card">
+                    <div class="creator-icon">✦</div>
+                    <div>
+                        <strong>Created with curiosity</strong>
+                        <small>By Cyril Dhanraj</small>
+                    </div>
+                </div>
+
+                <button id="changeNameButton" class="side-link">
+                    <span>☺</span> Change name
+                </button>
+            </div>
+        </aside>
+
+        <section class="chat-area">
+
+            <header class="topbar">
+                <div class="mobile-brand">✦ NOVA AI</div>
+                <div class="online-status">
+                    <span class="status-dot"></span> NOVA is ready
+                </div>
+                <button id="clearButton" class="icon-button" title="Clear chat">
+                    ↺
+                </button>
+            </header>
+
+            <div class="chat-scroll" id="chatScroll">
+
+                <section id="hero" class="hero">
+                    <div class="hero-orbit">
+                        <div class="orbit-ring ring-one"></div>
+                        <div class="orbit-ring ring-two"></div>
+                        <div class="hero-core">✦</div>
+                    </div>
+
+                    <p class="eyebrow">YOUR PERSONAL AI COMPANION</p>
+                    <h1 id="greeting">Hello there!</h1>
+                    <h2>Where shall we begin?</h2>
+                    <p class="hero-description">
+                        Ask anything. Explore everything. Let your curiosity shine.
+                    </p>
+
+                    <div class="suggestions">
+                        <button class="suggestion" data-prompt="Explain artificial intelligence in simple words.">
+                            <span>🪄</span>
+                            <strong>Explore AI</strong>
+                            <small>Discover something new</small>
+                        </button>
+
+                        <button class="suggestion" data-prompt="Give me an interesting fact that will surprise me.">
+                            <span>🌌</span>
+                            <strong>Surprise me</strong>
+                            <small>Something fascinating</small>
+                        </button>
+
+                        <button class="suggestion" data-prompt="Help me plan my goals for this week.">
+                            <span>💡</span>
+                            <strong>Get creative</strong>
+                            <small>Turn ideas into plans</small>
+                        </button>
+
+                        <button class="suggestion" data-prompt="Teach me something useful today.">
+                            <span>📚</span>
+                            <strong>Learn something</strong>
+                            <small>Grow your knowledge</small>
+                        </button>
+                    </div>
+                </section>
+
+                <div id="messages" class="messages"></div>
+
+            </div>
+
+            <div class="composer-section">
+                <div class="composer">
+                    <textarea id="messageInput" rows="1"
+                        placeholder="Send a little curiosity into the universe..."></textarea>
+
+                    <button id="sendButton" class="send-button" title="Send message">
+                        ↑
+                    </button>
+                </div>
+                <p class="composer-note">
+                    ✦ NOVA can make mistakes. Explore, question and verify.
+                </p>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- MEMORY MODAL -->
+    <div id="memoryModal" class="modal hidden">
+        <div class="modal-card">
+            <button class="modal-close" id="closeMemory">×</button>
+            <div class="modal-icon">✧</div>
+            <h2>Your little memory space</h2>
+            <p>Things NOVA has saved about you on this browser.</p>
+            <div id="memoryList" class="memory-list"></div>
+            <button id="addMemoryButton" class="primary-button">
+                + Add a memory
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
