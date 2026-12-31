@@ -1,3 +1,4 @@
+
 const $ = (id) => document.getElementById(id);
 
 const welcomeScreen = $("welcomeScreen");
@@ -6,6 +7,8 @@ const userNameInput = $("userName");
 const messagesArea = $("messages");
 const messageInput = $("messageInput");
 const hero = $("hero");
+
+const API_URL = "https://nova-ai-frvz.onrender.com/api/chat";
 
 let userName = localStorage.getItem("nova_name") || "";
 let chatHistory = JSON.parse(localStorage.getItem("nova_history") || "[]");
@@ -130,9 +133,11 @@ async function sendMessage() {
     showTyping();
 
     try {
-        const response = await fetch("/api/chat", {
+        const response = await fetch(API_URL, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json"
+            },
             body: JSON.stringify({
                 name: userName,
                 message: text,
@@ -152,10 +157,12 @@ async function sendMessage() {
 
     } catch (error) {
         removeTyping();
+
         createMessage(
             "assistant",
             `I'm sorry, ${userName}. I couldn't connect right now. ${error.message}`
         );
+
     } finally {
         isLoading = false;
         $("sendButton").disabled = false;
@@ -227,7 +234,8 @@ function renderMemories() {
 
     if (memories.length === 0) {
         const empty = document.createElement("p");
-        empty.textContent = "Your memory space is empty. Add something you'd like NOVA to remember.";
+        empty.textContent =
+            "Your memory space is empty. Add something you'd like NOVA to remember.";
         list.appendChild(empty);
         return;
     }
@@ -241,6 +249,7 @@ function renderMemories() {
 
         const remove = document.createElement("button");
         remove.textContent = "Remove";
+
         remove.addEventListener("click", () => {
             memories.splice(index, 1);
             saveData();
@@ -282,6 +291,7 @@ const stars = $("stars");
 
 for (let i = 0; i < 30; i++) {
     const star = document.createElement("span");
+
     star.textContent = "✦";
     star.style.position = "absolute";
     star.style.left = Math.random() * 100 + "%";
@@ -289,6 +299,7 @@ for (let i = 0; i < 30; i++) {
     star.style.color = "#ffffff";
     star.style.opacity = Math.random() * 0.5;
     star.style.fontSize = Math.random() * 10 + 5 + "px";
+
     stars.appendChild(star);
 }
 
